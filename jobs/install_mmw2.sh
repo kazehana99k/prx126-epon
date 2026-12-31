@@ -1,0 +1,27 @@
+# timeout=60
+# 装 mmw2：与 mmw 相同，只是允许写的地址换成 0x162000c4/cc、0x18c40000、0x18c40020、0x18c40030（由 mmw.mips 改地址表得到）
+base64 -d > /tmp/mmw2.gz <<'B64'
+H4sIAAAAAAACA5VVTWwbRRT+Zv23sVJl05qSCBC7ZBw7EBzbCZCiqk2quA3CSJSqF1Qh1vHGjYh/
+ZDtVxQVHoYhDhBOJOw4QtUiVXEgrcakIUg9F4pAjN8wBlWOP/EnLm91JYruJWkZ6ntn3vu+9eZ43
+8z5Kpc8yhWFvKFDpl4H1N2ieAPz3S9AYrXQEEMUR9JLe79iYFKAlxSvFdch2V+xzV4RNkxbWcGI4
+cbzcFfj27b4dsLArQB9cg19M2erv53HwEPtCyQ0eB5MCDEhx9kd2D9kHyOZKp111XeniX/G0+XYy
+uXXaYz8SlW1uH9dxb+AedJp/phkk8WLJKozl82ZJnzcXFoN4J3X24oXUjG5ms+UgxrLWlbG8lUc8
+kRyfeOXV1yZPmJm5rDXf4drT0MOc2X96Nv7gkbt2S8VMQehpvd38ASebdzDZvI2J5hbize8w2vwW
+0eYt8NVlgCvwai/gOGqfhjn9e9wLFrlWG+B++LnS9zUPOH5ahNdIQuS2N3IXOuEUTidBOPLRt3EY
+7jMDanMDemQLei9Sbyrv62FMrYVJ3yv0+7qa0GmdOtqTApykSuNDbFbsjWKGRExkVGPVoDmpDvMz
+8IZS9j9YjgdD23ha5O5wwmyRH3NzIs6Rjny2KNZWRz6eA/Ppwjl+OfvQ8evDUYnfPAwP5cYQzt0I
+cvYQynSDUxziaSKOh3h/E485vDvEu93Oawz5G1Rr5xrB2PJDFtLpjPbzuiRz6ntMTuxJckpO99nK
+8oCxmnVyCkS+hOLEGWYrPGDbSKlGcpbu1/0pY50qvxEl3KZth67bf+HousIZ9K82ECSuts+jO1Kb
+Cgtuooe4P80a6yPEHWnjqtOCe4q4x5S4SkcdjeCazrGshm+awOqcc3aDMucVyqMfM6oRz5G/65PG
+2gPyFyHMx+TvE/LnGRT+guTv2cgm1ae2d/bPPKaW8SS1XKc7U6e7U6c7VKe7VKc7Vae7Vac75mlB
+JczU6gqwZjr+guQvHhpGj6hh0ol9XKXvgDhHPufcH01F6pKoATnDET98kw/AapeBMLN34gbsUQNB
+qoEA77F3SPeF0OFH9SX8poZJ7yf9N6WUqrCoZmBaM8jfexSDiX3dXHn0EayRLFXMnBUUb1P/97XT
+gG3b/7ZBpkieI3ke7KnRQ95S134xs1SoLulzi2Yhp1+xypWFYkFPTMYSsXE9mlhyrIkRpBcKH1jl
+13UJT6dnJAiIvfXG2xdiZmZhftHMVRArW7mFwnyRFsWsWTURq1pXq4i561yRlhV3nakQOp+1Mks5
+QR9PIlbKlhGbK+bzVkHgLleq5aqZwf8ajN7/F51O57z9e+//7lDlt1Zy+4ni9pC9PrI7vPJ7UPaG
+JOFmaUmCdBdODEPi/G7PY7Lv7Q1NzhGJ87i9z7fTtf9d3MsCp3Xi1ANwyTbcL4Qjceu0va/ROCH5
+Ake93PfrIXFPtXFwAG7Xlu7CtWTddf8v5yUuLlu4Tj9nuvwJeRcd/dgvjj3bHfc/T3DyutAIAAA=
+B64
+gzip -dc /tmp/mmw2.gz > /tmp/mmw2; chmod +x /tmp/mmw2; rm -f /tmp/mmw2.gz
+[ "$(md5sum /tmp/mmw2 | cut -d' ' -f1)" = "518ce90168fe91cba1275dc572a4bf44" ] || { echo "MD5 MISMATCH"; rm -f /tmp/mmw2; exit 1; }
+echo "mmw2 ok"

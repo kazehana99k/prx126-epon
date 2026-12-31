@@ -1,0 +1,1 @@
+clang --target=mips-linux-gnu -march=mips32r2 -mabi=32 -msoft-float -mno-abicalls -fno-pic -G0 -mno-gpopt -Os -ffreestanding -fno-builtin -nostdlib -static -fuse-ld=lld -Wl,-e,__start -Wl,--build-id=none -Wl,-z,max-page-size=4096 -s -w -o $1 $1.c

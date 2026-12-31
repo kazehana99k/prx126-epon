@@ -1,0 +1,28 @@
+# timeout=120
+# 装 mmw6：同 mmw，允许写 0x162000c4、0x18c40000、0x18c40004（SerDes 环回）、0x18c040a0 / 0x18c04144（SerDes PRBS 发生/校验）
+base64 -d > /tmp/mmw6.gz <<'B64'
+H4sIAAAAAAACA5VVTWwbRRT+Zv23sVJl05riCBC7ZBw7EBzbCZCiqnWquA3CSJSqF1Qh1rHjRsQ/
+sp2q4oKjUMQhwonEHQeIWqRKbkkrcakwUg/lliM3wgGVY4/8Scub3Uliu4laRnqe2fe+7715njfz
+PkmlzzKFYW8oUOmXgQ02aZ4EvA/K0BitdPgQwRH0k95r25gUYEeKW4rjkO2u2JeOCJsmLaxpx7Dj
+uLkj8OzbPdtgIUeAATgGr5iytd/P4+Ah9oWyEzwGJgUISrH3R3YX2YNkc6TbrjqudPGvuDp825nc
+Ou2yHovKNtvHddwP3oc72E42aUawPT1TKueK44WCWdbnzYVFP95Lnb14ITWjm9lsxY/xbO7KeCFX
+QCyemJh87fU3pk6Ymblsbr7Ltauphziz/nRt/MHD96wdFTNFoad1u/UjTrbuYqp1B5OtLcRa32Os
+dRuR1i3w1WWAK3BrL+E46p+HOP173A0WvlYPci+8XBn4lvtsPzuE10gC5LY/fA864RROJ0E48jGw
+cRjuCwNqawN6eAt6P1JvKx/qISTXQqTvF/p9XV3otG4d7UkBTlKl8WE2K/ZGMQMiJjKqsWrQnFBH
++Bm4AynrHyzH/IE2nhW525wQW+THnJyIc6Qrny2KtdWVj+vAfHpwtl/OPrb9enBU4jcPw0O5MYxz
+N/ycPYIy3eQUh3iaiOMi3t/EYzbvLvHudPKaw94m1dq5pj+6/IgFdDqj/bwuyZwGnpATe5qcEtMD
+lrIcNFazdk6+8NdQ7DgjbIX7LAsp1UjM0v16kDTWqfKbEcJtWlbguvUXjq4rnEH/ZgN+4mr7PLoj
+9WRIcON9xP151lgfJe5oB1edFtxTxD2mxFQ66kgY13SOZTV00wRW5+yzG5I5r1Aeg5hRjVie/F2f
+MtYekr8wYT4lf5+RP9eQ8Ocnf8+HN6k+tb2zf+4JtYynqeUG3ZkG3Z0G3aEG3aUG3akG3a0G3THX
+DlTCJFdXgDXT9ucnf7HACPpEDZNO7OMqffvEOfI5+/5oKlKXRA3IGbZ44Zl6CFa/DISYtR0zYI0Z
+8FMN+HiftU26r4QOP6mv4Dc1RHov6b8rp1SFRTQD05pB/j6gGEzs6+bK449gnWSpauZzfvE2Df5Q
+Pw1YlvVvByRJ8gLJi2DPjB3yljr2i5mlYm1Jn1s0i3n9Sq5SXSgV9fhUNB6d0CPxJdsaH0V6ofhR
+rvKmLuHp9IwEAdF33nr3QtTMLMwvmvkqopVcfqE4X6JFKWvWTERruas1RJ11vkTLqrPOVAldyOYy
+S3lBn0ggWs5WEJ0rFQq5osBdrtYqNTOD/zUYvf8v253Ofvv33v/docpvrez0E8XpIXt9ZHe45feQ
+7A0Jws3SkgTpHpwYhsR5nZ7HZN/bG5qcwxLncnqfZ7tn/7u4VwVO68apB+ASHbhfCEfi1GlnX6Nx
+QvIFjnq559dD4p7q4OAA3K4t3YPbkXXX+7+cl7iYbOE6/Zzp8SfkfXT1Y6849mxv3P8ATXH1bdAI
+AAA=
+B64
+gzip -dc /tmp/mmw6.gz > /tmp/mmw6; chmod +x /tmp/mmw6; rm -f /tmp/mmw6.gz
+[ "$(md5sum /tmp/mmw6 | cut -d' ' -f1)" = "ca3b5838e3e567d08a5ea63990448a98" ] || { echo "MD5 MISMATCH"; rm -f /tmp/mmw6; exit 1; }
+echo "mmw6 ok"

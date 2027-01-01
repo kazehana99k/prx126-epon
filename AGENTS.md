@@ -1,11 +1,12 @@
 # Guide for AI agents (and anyone in a hurry)
 
-Goal: make a PRX126 SFP+ stick register on 10G-EPON by patching our own code into the RAM copy of the stock XGS-PON firmware (`xpon 3.21.0.3.16`). Most prose is in Chinese; code, register names and this file are in English.
+Goal: make a PRX126 SFP+ stick work as a 10G-EPON ONU by patching our own code into the RAM copy of the stock XGS-PON firmware (`xpon 3.21.0.3.16`). Most prose is in Chinese; code, register names and this file are in English.
 
 ## State
 
-Done: downstream lock, reading GATE frames, MPCP time, building a REGISTER_REQ burst, firing it on time from a real discovery GATE **with the laser locked off and TX enable off** (measured at the core output, one run of 37 shots).
-Not done: any EPON burst sent as light (the laser was lit only once, with a dust cap on and no fibre, to test the lock), REGISTER handling, LLID, REPORT, authentication, data. Never claim registration works.
+Done, on a real OLT: downstream lock, MPCP time, registration through the chip's own EPON upstream engine (`firmware/onu.py`), steady REPORTs, OAM, login. See `docs/registration.md`.
+Not done: hardware decryption on the PON side, upstream user data (only frames up to 60 octets go out), forwarding to the host side, throughput. Never claim that it carries user traffic.
+Not in this repository: the login and operator-specific OAM code and the host daemon that contains it, and any job that unlocks the laser. Do not add them.
 
 ## Hard rules
 
@@ -30,19 +31,20 @@ Not done: any EPON burst sent as light (the laser was lit only once, with a dust
 
 | Task | File |
 |---|---|
-| Emulate or change on-chip code | `firmware/reg.py`, tests in `firmware/test_reg.py` |
-| Rebuild the patched image | `firmware/build_image.py` (needs your own copy of the stock image) |
-| Add REGISTER handling | label `parse` in `firmware/reg.py`; see `docs/roadmap.md` item 1 |
+| Registration responder (current) | `firmware/onu.py`, tests in `firmware/test_onu.py`, image `firmware/build_onu.py` (needs your own copy of the stock image) |
+| Older responder with software-encoded bursts | `firmware/reg.py`, tests in `firmware/test_reg.py`, image `firmware/build_image.py` |
 | Disassemble your own copy of the firmware | `firmware/arctangent_a4_dis.py` |
 | Encode / decode a burst | `epon/epon_tx.py`, `epon/epon_rx.py` |
 | Regenerate the test jobs | `tools/mkjob.py`, `tools/mkgate.py` |
 | Analyse job output | `tools/ana_tim.py`, `tools/ana_gate.py` |
 | Order of jobs on the stick | `docs/howto.md` |
 
-Before and after any change run `make test`. If you change `firmware/*.py`, run `build_image.py --update-job`, then regenerate the jobs.
+Before and after any change run `make test`. If you change `firmware/onu.py`, run `build_onu.py --update-job`. If you change the other `firmware/*.py`, run `build_image.py --update-job`, then regenerate the jobs.
 
 ## Pitfalls that cost us time
 
+- An OLT may let an unknown MAC register and finish OAM, and simply never start the login. Check the MAC first.
+- Unicast grants do not show up in `0x10c0b`. They go to the queue `0x10c03`, once the LLID is in `0x10a00`, and the stock main loop empties that queue.
 - A PON register read right after reading core timer `0x29`, or right after switching to another register, can return the previous value. The on-chip code reads twice.
 - The stick prints log lines in the middle of serial output. Accept only complete hex lines and compare the md5 computed on the stick.
 - Reloading the PON firmware puts `loop_timing_mode` back to 3 and can restore XGS-PON clocks. `pair_load.sh` sets both again.

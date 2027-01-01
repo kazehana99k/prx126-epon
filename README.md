@@ -4,7 +4,7 @@
 
 原厂只给这类棒子配了 GPON / XGS-PON 固件，公开渠道找不到 EPON 固件。这里的做法是：在原厂 XGS-PON 固件的**内存副本**里加上自己写的代码，直接驱动芯片里已有的 EPON 硬件。不写闪存，断电就恢复原样。
 
-> English: experimental work to run 10G-EPON on PRX126 SFP+ sticks by patching our own ARC code into the RAM copy of the stock XGS-PON firmware. Downstream lock and on-chip burst timing work; registration is not done yet. Start with [AGENTS.md](AGENTS.md) (English).
+> English: experimental work to run 10G-EPON on PRX126 SFP+ sticks by patching our own ARC code into the RAM copy of the stock XGS-PON firmware. Registration, OAM and login on a real OLT work; user traffic is not connected yet. Start with [AGENTS.md](AGENTS.md) (English).
 
 ## 现在到哪一步
 
@@ -12,18 +12,21 @@
 |---|---|---|
 | 10G-EPON 下行锁定 | ✅ | 真实光纤；锁定标志稳定，能读出 OLT 的 GATE 帧 |
 | MPCP 时间同步 | ✅ | 真实光纤；`0x107a0` 跟随 GATE 时间戳 |
-| 生成完整的上行突发（REGISTER_REQ） | ✅ | 内部环回分段收回来拼齐，逐位相同并能解码（用本地时钟，比线路慢 3%） |
-| 收到发现 GATE 后按时触发突发 | ✅ | 真实光纤 + 激光锁死 + 发送使能关闭，在核心输出的跟踪口量；一次任务 37/37 次，误差 −28…+18 ns |
+| 上行突发（芯片自己的 EPON 引擎） | ✅ | 真实光纤；OLT 收下并应答 |
+| 注册：REGISTER、LLID、REGISTER_ACK、REPORT | ✅ | 真实 OLT；3 分钟不掉线，约 15.7 万次 REPORT，0 错误 |
+| OAM 保持在线 | ✅ | 真实 OLT；下行走正规通路到 `gem-omci` |
+| 登录认证 | ✅ | 真实 OLT；注册后约半秒完成。代码不在本仓库 |
 | 硬件 MACsec（GCM-AES-128）解密 | ✅ | 只在 MAC 内部环回里测过，没测过线速 |
-| 把 EPON 突发真的用光发出去 | ❌ 没做过 | 激光提前量、极性、功率都没验证 |
-| REGISTER 应答、LLID、REPORT | ❌ 没写 | |
-| 注册上线、跑数据 | ❌ | |
+| 收到真实的下行业务报文 | ✅ 少量 | 登录后收到一帧加密的 IPv6 路由通告，软件解密、校验通过 |
+| 硬件解密接到 PON 一侧 | ❌ 没做 | 现在靠软件解，只够验证 |
+| 上行普通数据 | ❌ 没通 | 现在只能发 60 字节以内的帧 |
+| 和主机 / 路由器一侧接通、测速 | ❌ | |
 
 **现在还不能拿来上网。**
 
 ## ⚠️ 先看这个
 
-PON 是多人共用一根光纤。棒子在错误的时间发光，会让同一分光器下的所有人断网。动手前必须读 [docs/safety.md](docs/safety.md)。加载固件、改时钟和做实验的脚本都会先检查**激光硬件锁死**，没锁就停；安装工具和生成镜像的脚本不检查。唯一一次让激光亮起来，是戴着防尘帽、没接光纤时解锁验证这把锁本身。
+PON 是多人共用一根光纤。棒子在错误的时间发光，会让同一分光器下的所有人断网。动手前必须读 [docs/safety.md](docs/safety.md)。加载固件、改时钟和做实验的脚本都会先检查**激光硬件锁死**，没锁就停；安装工具和生成镜像的脚本不检查。本仓库里**没有**会解锁激光的脚本。作者自己的真光测试，是在作者自己的线路上、有时限和自动锁回的条件下做的。
 
 ## 目录
 
@@ -33,7 +36,8 @@ PON 是多人共用一根光纤。棒子在错误的时间发光，会让同一�
 | 一步步复现 | [docs/howto.md](docs/howto.md) |
 | 下行怎么锁定 | [docs/rx-lock.md](docs/rx-lock.md) |
 | 上行突发怎么发 | [docs/tx-burst.md](docs/tx-burst.md) |
-| 片上定时程序 | [docs/onchip-timing.md](docs/onchip-timing.md) |
+| 片上定时程序（旧办法） | [docs/onchip-timing.md](docs/onchip-timing.md) |
+| **怎么注册上的** | [docs/registration.md](docs/registration.md) |
 | 哪些会让棒子重启或发光 | [docs/safety.md](docs/safety.md) |
 | 还差什么 | [docs/roadmap.md](docs/roadmap.md) |
 | 寄存器：已证实 | [registers/MANUAL.md](registers/MANUAL.md) |

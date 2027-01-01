@@ -58,6 +58,8 @@ cp jobs/laser_lock.sh work/cmd/a1.tmp && mv work/cmd/a1.tmp work/cmd/a1.sh
 5. `pair_mk.sh`：生成带补丁的镜像
 6. `fw_path.sh`：让驱动从 `/tmp/fw` 找固件
 7. `pair_load.sh`：加载并自检
+
+   想用能注册的新程序，第 5–7 步换成：`onu_mk.sh` → `fw_path.sh` → `onu_load.sh`。加载后它不动作，要由主机侧填好状态区才会工作，见 [registration.md](registration.md)。第 5 节的实验脚本用的是旧程序，不能和它混用。
 8. 只有时钟不对时才跑 `clk_fix.sh`。正确值：`0x162000c4`=50000003、`0x162000cc`=1004007d、`0x16200140`=12009099
 
 ## 5. 实验
